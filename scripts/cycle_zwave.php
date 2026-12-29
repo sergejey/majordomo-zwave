@@ -41,14 +41,14 @@ for ($i = 0; $i < 3; $i++)
    }
    else
    {
-      echo "Cannot connect to Z-Wave API\n";
+      echo $zwave->t('ZWAVE_LOG_CONNECT_FAIL', 'Cannot connect to Z-Wave API') . "\n";
    }
 }
 
 if (!$connected)
    exit;
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . ' ' . sprintf($zwave->t('ZWAVE_LOG_RUNNING', 'running %s'), basename(__FILE__)) . PHP_EOL;
 
 $zwave->scanNetwork();
 
@@ -68,4 +68,4 @@ while (1)
    sleep(1);
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($zwave->t('ZWAVE_LOG_UNEXPECTED_CLOSE', 'Unexpected close of cycle: %s'), basename(__FILE__)));
