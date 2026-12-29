@@ -13,9 +13,9 @@
 <ul class="nav nav-tabs">
  <li [#if TAB=""#]class="active"[#endif#]><a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab="><#LANG_DETAILS#></a></li>
  [#if CLASS_CONFIG="1"#]
- <li [#if TAB="config"#]class="active"[#endif#]><a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=config">Config</a></li>
+ <li [#if TAB="config"#]class="active"[#endif#]><a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=config"><#LANG_ZWAVE_CONFIG#></a></li>
  [#endif#]
- <li [#if TAB="raw"#]class="active"[#endif#]><a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=raw">Raw Data</a></li>
+ <li [#if TAB="raw"#]class="active"[#endif#]><a href="?data_source=<#DATA_SOURCE#>&view_mode=<#VIEW_MODE#>&id=<#ID#>&tab=raw"><#LANG_ZWAVE_RAW_DATA#></a></li>
 </ul>
 
 &nbsp;
@@ -32,7 +32,7 @@
 <form action="?" method="post" enctype="multipart/form-data" name="frmEdit" class="form-horizontal">
 <fieldset>
  <label class="control-label"[#if ERR_TITLE#] style="color:red;font-weight:bold"[#endif#]>
- Vendor/Product:
+ <#LANG_ZWAVE_VENDOR_PRODUCT#>:
  </label>
  <div class="controls">
  <select name="xmlfile" class="input form-control">
@@ -50,7 +50,7 @@
 [#endif#]
 [#if DETAILS_URL#]
 <p>
- <a href="[#DETAILS_URL#]" target=_blank>More info...</a>
+ <a href="[#DETAILS_URL#]" target=_blank><#LANG_ZWAVE_MORE_INFO#></a>
 </p>
 [#endif#]
 
@@ -58,18 +58,18 @@
 &nbsp;
 <table width="100%" border="0" class="table">
  <tr>
-  <td valign="top"><b>NUM</b></td>
-  <td valign="top"><b>NAME</b></td>
-  <td valign="top"><b>DESCRIPTION</b></td>
+  <td valign="top"><b><#LANG_ZWAVE_PARAM_NUM#></b></td>
+  <td valign="top"><b><#LANG_ZWAVE_PARAM_NAME#></b></td>
+  <td valign="top"><b><#LANG_ZWAVE_PARAM_DESCRIPTION#></b></td>
  </tr>
  [#begin PARAMS#]
  <tr>
   <td valign="top">[#NUMBER#]</td>
   <td valign="top">[#NAME#]<br/>
-  Default: [#DEFAULT#], Size: [#SIZE#]
+  <#LANG_ZWAVE_DEFAULT#>: [#DEFAULT#], <#LANG_ZWAVE_SIZE#>: [#SIZE#]
   <br>
-   Set: <input type="text" name="config[#NUMBER#]">
-   <br/><input type="checkbox" name="configdefault[#NUMBER#]" value="1"> set default
+   <#LANG_ZWAVE_SET#>: <input type="text" name="config[#NUMBER#]">
+   <br/><input type="checkbox" name="configdefault[#NUMBER#]" value="1"> <#LANG_ZWAVE_SET_DEFAULT#>
   </td>
   <td valign="top">[#DESCRIPTION#]</td>
  </tr>
@@ -81,15 +81,15 @@
 
 <table border="0">
  <tr>
-  <td valign="top">Custom parameter number:</td>
+  <td valign="top"><#LANG_ZWAVE_CUSTOM_PARAM_NUMBER#>:</td>
   <td valign="top"><input type="text" name="custom_config_number"></td>
  </tr>
  <tr>
-  <td valign="top">Custom parameter value:</td>
+  <td valign="top"><#LANG_ZWAVE_CUSTOM_PARAM_VALUE#>:</td>
   <td valign="top"><input type="text" name="custom_config_value"></td>
  </tr>
  <tr>
-  <td valign="top">Custom parameter size (bytes):</td>
+  <td valign="top"><#LANG_ZWAVE_CUSTOM_PARAM_SIZE#>:</td>
   <td valign="top">
    <input type="radio" name="custom_config_size" value="1" checked> 1
    <input type="radio" name="custom_config_size" value="2"> 2
@@ -101,9 +101,9 @@
 &nbsp;
 <div class="form-actions">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?data_source=<#DATA_SOURCE#>" class="btn btn-default"><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">
@@ -143,7 +143,7 @@
  </label>
 <div class="controls">
  <select name="location_id" class="input form-control">
-  <option value="">select
+  <option value=""><#LANG_SELECT#>
   [#begin LOCATION_ID_OPTIONS#]<option value="[#ID#]"[#if SELECTED#] selected[#endif#]>[#TITLE#]
   [#end LOCATION_ID_OPTIONS#]
  </select>
@@ -175,7 +175,7 @@
 [#if CLASS_BASIC="1"#]
 <div class="form-group">
  <label class="control-label">
- Basic:
+ <#LANG_ZWAVE_BASIC#>:
  </label>
 <div class="controls">
  [#BASIC#]
@@ -186,7 +186,7 @@
 [#if CLASS_SWITCH_BINARY="1" || CLASS_SWITCH_MULTILEVEL="1" || CLASS_SENSOR_BINARY="1"#]
 <div class="form-group">
  <label class="control-label">
- Level:
+ <#LANG_ZWAVE_LEVEL#>:
  </label>
 <div class="controls">
  [#LEVEL#]
@@ -197,7 +197,7 @@
 [#if CLASS_SENSOR_MULTILEVEL="1"#]
 <div class="form-group">
  <label class="control-label">
- Sensor data:
+ <#LANG_ZWAVE_SENSOR_DATA#>:
  </label>
 <div class="controls">
  [#SENSOR_VALUE#]
@@ -208,7 +208,7 @@
 [#if CLASS_THERMOSTAT="1"#]
 <div class="form-group">
  <label class="control-label">
- Thermostat mode:
+ <#LANG_ZWAVE_THERMOSTAT_MODE#>:
  </label>
 <div class="controls">
  [#MODE_VALUE#]
@@ -219,7 +219,7 @@
  [#if CLASS_THERMOSTAT_SETPOINT="1"#]
  <div class="form-group">
   <label class="control-label">
-   Thermostat mode:
+   <#LANG_ZWAVE_THERMOSTAT_MODE#>:
   </label>
   <div class="controls">
    [#MODE_VALUE#]
@@ -230,7 +230,7 @@
 [#if CLASS_BATTERY="1"#]
 <div class="form-group">
  <label class="control-label">
- Battery level, %:
+ <#LANG_ZWAVE_BATTERY_LEVEL#>:
  </label>
 <div class="controls">
  [#BATTERY_LEVEL#]
@@ -246,7 +246,7 @@
 <div class="controls">
  <table border="1" cellpadding="3">
   <tr>
-   <td valign="top"><b>Code</b></td>
+   <td valign="top"><b><#LANG_ZWAVE_CODE#></b></td>
    <td valign="top"><b><#LANG_TITLE#></b></td>
    <td valign="top"><b><#LANG_VALUE#></b></td>
    <td valign="top"><b><#LANG_UPDATED#></b></td>
@@ -256,8 +256,8 @@
    <td valign="top"><b><#LANG_PROPERTY#></b><br>(<#LANG_OPTIONAL#>)</td>
    <td valign="top"><b><#LANG_METHOD#></b><br>(<#LANG_OPTIONAL#>)</td>
    <td valign="top"><b><#LANG_AUTO_UPDATE_PERIOD#>,</b><br><#LANG_SECONDS#> (<#LANG_OPTIONAL#>)</td>
-   <td valign="top"><b>Valid range</b><br>(<#LANG_OPTIONAL#>)</td>
-  <td valign="top"><b>Correction</b><br>(<#LANG_OPTIONAL#>)</td>
+   <td valign="top"><b><#LANG_ZWAVE_VALID_RANGE#></b><br>(<#LANG_OPTIONAL#>)</td>
+  <td valign="top"><b><#LANG_ZWAVE_CORRECTION#></b><br>(<#LANG_OPTIONAL#>)</td>
    <td valign="top"><b><#LANG_DELETE#></b></td>
   </tr>
   [#begin PROPERTIES#]
@@ -339,9 +339,9 @@
 
 <div class="form-actions">
  [#if ID!=""#]
- <button type="submit" name="subm" value="Submit" class="btn btn-primary"><#LANG_SUBMIT#></button>
+ <button type="submit" name="subm" value="<#LANG_SUBMIT#>" class="btn btn-primary"><#LANG_SUBMIT#></button>
  [#else ID#]
- <button type="submit" name="subm" value="Add" class="btn btn-primary"><#LANG_ADD#></button>
+ <button type="submit" name="subm" value="<#LANG_ADD#>" class="btn btn-primary"><#LANG_ADD#></button>
  [#endif ID#]
  <a href="?data_source=<#DATA_SOURCE#>" class="btn btn-default"><#LANG_CANCEL#></a>
 <input type="hidden" name="id" value="<#ID#>">

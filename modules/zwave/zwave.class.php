@@ -11,6 +11,7 @@
 */
 //
 //
+include_once(dirname(__FILE__) . '/zwave_text.inc.php');
 class zwave extends module {
 /**
 * zwave
@@ -24,6 +25,14 @@ function zwave() {
   $this->title="<#LANG_MODULE_ZWAVE#>";
   $this->module_category="<#LANG_SECTION_DEVICES#>";
   $this->checkInstalled();
+}
+/**
+* Localized module text with English fallback.
+*
+* @access public
+*/
+function t($key, $default = '') {
+  return zwave_text($key, $default);
 }
 /**
 * saveParams
@@ -500,7 +509,7 @@ function admin(&$out) {
   if (!$this->latestPoll) {
    $latest=$this->scanNetwork();
    if (!$latest) {
-    echo "Error getting data!\n";
+    echo $this->t('ZWAVE_LOG_ERROR_DATA', 'Error getting data!') . "\n";
    } else {
     $this->latestPoll=$latest;
    }
@@ -516,7 +525,7 @@ function admin(&$out) {
     if ($properties[$i]['COMMAND_CLASS'] && !$get_codes_added[$properties[$i]['NODE_ID'].'/'.$properties[$i]['INSTANCE_ID']]) {
      $get_codes_added[$properties[$i]['NODE_ID'].'/'.$properties[$i]['INSTANCE_ID']]=1;
      $cmd='/ZWaveAPI/Run/devices['.$properties[$i]['NODE_ID'].'].instances['.$properties[$i]['INSTANCE_ID'].'].commandClasses['.$properties[$i]['COMMAND_CLASS'].'].Get()';
-     echo "Command: ".$cmd."\n";
+     echo sprintf($this->t('ZWAVE_LOG_COMMAND', 'Command: %s'), $cmd) . "\n";
      $data=$this->apiCall($cmd);
     }
     unset($properties[$i]['NODE_ID']);
@@ -529,7 +538,7 @@ function admin(&$out) {
    $data=$this->apiCall('/ZWaveAPI/Data/'.$this->latestPoll);
    $latest=$data->updateTime;
    if (!$latest) {
-    echo "Error getting updates!\n";
+    echo $this->t('ZWAVE_LOG_ERROR_UPDATES', 'Error getting updates!') . "\n";
    } else {
     $this->latestPoll=$latest;
     $this->latestDataReceived=time();
@@ -542,10 +551,10 @@ function admin(&$out) {
        $seen['d'.$device_id.'i'.$instance_id]=1;
        $rec=SQLSelectOne("SELECT ID from zwave_devices WHERE NODE_ID='".$device_id."' AND INSTANCE_ID='".$instance_id."'");
        if (!$rec['ID']) {
-        echo "Unknown device (".$m[0].")\n";
+        echo sprintf($this->t('ZWAVE_LOG_UNKNOWN_DEVICE', 'Unknown device (%s)'), $m[0]) . "\n";
         $unknown_device_found=1;
        } else {
-        echo "Polling device (".$m[0].") ...";
+        echo sprintf($this->t('ZWAVE_LOG_POLLING', 'Polling device (%s) ...'), $m[0]);
         $this->pollDevice($rec['ID']);
         echo "OK\n";
 

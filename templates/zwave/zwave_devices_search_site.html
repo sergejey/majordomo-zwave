@@ -13,15 +13,15 @@
  NODE
  </th>
  <th>
- <a href="?sortby_zwave_devices=TITLE&data_source=<#DATA_SOURCE#>&save_qry=1">TITLE</a><nobr>
+ <a href="?sortby_zwave_devices=TITLE&data_source=<#DATA_SOURCE#>&save_qry=1"><#LANG_TITLE#></a><nobr>
  [#if SORTBY="TITLE"#](+)[#endif#]
  [#if SORTBY="TITLE DESC"#](-)[#endif#]</nobr>
  </th>
  <th>
- STATUS
+ <#LANG_ZWAVE_STATUS#>
  </th>
  <th>
- LATEST_UPDATE
+ <#LANG_ZWAVE_LATEST_UPDATE#>
  </th>
 <td>&nbsp;</td>
 </tr>
@@ -66,7 +66,7 @@
 <!-- / search results (list) -->
 [#else RESULT#]
 <p>
-<font color="red">No records found.</font>
+<font color="red"><#LANG_NO_RECORDS_FOUND#></font>
 </p>
 [#endif RESULT#]
 <!-- / results -->
